@@ -1,6 +1,6 @@
 # shortcut-engine
 
-[![CI](https://github.com/OWNER/shortcut-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/shortcut-engine/actions/workflows/ci.yml)
+[![CI](https://github.com/lexusletz/shortcut-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/lexusletz/shortcut-engine/actions/workflows/ci.yml)
 [![docs.rs](https://docs.rs/shortcut-engine/badge.svg)](https://docs.rs/shortcut-engine)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -9,9 +9,6 @@ library or a CLI. It loads combinations from TOML, observes keyboard events with
 a **listen-only** `CGEventTap`, and emits key presses, modifier changes, and
 matched shortcuts. It does not modify or swallow events, and it ships no
 built-in actions: actions live in your handler.
-
-> Replace `OWNER` in the URLs above and below with the real GitHub owner when
-> publishing.
 
 ## Requirements
 
@@ -23,12 +20,12 @@ built-in actions: actions live in your handler.
 
 ## Install and run the CLI
 
-From a local checkout, or from Git (after replacing `OWNER`):
+From a local checkout, or from Git:
 
 ```sh
 cargo install --path .
 # or
-cargo install --git https://github.com/OWNER/shortcut-engine
+cargo install --git https://github.com/lexusletz/shortcut-engine
 ```
 
 Then run it, optionally pointing at a config file:

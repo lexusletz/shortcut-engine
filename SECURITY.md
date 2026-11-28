@@ -14,10 +14,10 @@ current `0.1.x` line receives fixes; older versions are not backported.
 
 Please report security issues **privately** using GitHub Security Advisories:
 
-<https://github.com/OWNER/shortcut-engine/security/advisories/new>
+<https://github.com/lexusletz/shortcut-engine/security/advisories/new>
 
-Replace `OWNER` with the repository owner. Do not open a public issue for a
-vulnerability or include sensitive details in a PR. Useful information
+Do not open a public issue for a vulnerability or include sensitive details in
+a PR. Useful information
 includes the affected version, reproduction steps, impact, and any suggested
 fix. Reports are reviewed on a best-effort basis; this project has no
 guaranteed response SLA.

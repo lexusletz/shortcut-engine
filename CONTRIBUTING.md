@@ -52,7 +52,7 @@ Notes:
 
 ## Pull request flow
 
-1. Fork/branch from `OWNER/shortcut-engine` and make a scoped change.
+1. Fork/branch from `lexusletz/shortcut-engine` and make a scoped change.
 2. Add or update tests for behavior changes; update the README and
    `config.example.toml` when syntax or runtime behavior changes.
 3. Add an entry under `## [Unreleased]` in `CHANGELOG.md` for notable changes.

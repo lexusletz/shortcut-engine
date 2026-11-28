@@ -50,5 +50,5 @@ Initial, unpublished release.
 - CLI with `--config` / `-c` and a first-run user config fallback.
 - Unit tests, a crate-level doc test, and a `custom_handler` example.
 
-[Unreleased]: https://github.com/OWNER/shortcut-engine/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/OWNER/shortcut-engine/releases/tag/v0.1.0
+[Unreleased]: https://github.com/lexusletz/shortcut-engine/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/lexusletz/shortcut-engine/releases/tag/v0.1.0
