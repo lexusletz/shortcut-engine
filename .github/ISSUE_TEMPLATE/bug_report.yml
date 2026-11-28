@@ -1,0 +1,132 @@
+name: Bug report
+description: Report incorrect behavior of shortcut-engine
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report! Please fill in as much as you can.
+        Never paste secrets or private configuration into a public issue.
+
+        Shortcut-event taps require **Input Monitoring** for the exact binary
+        you run (e.g. `target/release/shortcut-engine`, or your host app).
+        Accessibility is only a secondary/legacy requirement on older versions.
+
+  - type: dropdown
+    id: macos-version
+    attributes:
+      label: macOS version
+      description: Output of `sw_vers -productVersion`
+      options:
+        - macOS 26 Tahoe
+        - macOS 15 Sequoia
+        - macOS 14 Sonoma
+        - macOS 13 Ventura
+        - macOS 12 Monterey or older
+        - Other / unsure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: rust-version
+    attributes:
+      label: Rust version
+      description: Output of `rustc --version`
+      options:
+        - stable (latest)
+        - 1.85.0
+        - nightly
+        - Other / unsure
+    validations:
+      required: true
+
+  - type: input
+    id: crate-version
+    attributes:
+      label: shortcut-engine version or commit
+      placeholder: "0.1.0 or a1b2c3d"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: input-monitoring
+    attributes:
+      label: Input Monitoring granted for the exact executable?
+      description: System Settings -> Privacy & Security -> Input Monitoring; check the specific binary or host app you ran, not just the project folder.
+      options:
+        - Yes, for the exact binary I ran
+        - Yes, but I am not sure it is the right binary
+        - No / not granted
+        - I do not know how to check
+    validations:
+      required: true
+
+  - type: dropdown
+    id: accessibility
+    attributes:
+      label: Accessibility permission (secondary / legacy)?
+      description: System Settings -> Privacy & Security -> Accessibility. Only relevant for older versions or legacy event-tap paths.
+      options:
+        - Not applicable / current version
+        - Yes, for the exact binary I ran
+        - No / not granted
+        - Unsure
+    validations:
+      required: false
+
+  - type: textarea
+    id: permission-troubleshooting
+    attributes:
+      label: Permission troubleshooting already tried
+      description: Exact binary path, whether it was removed/re-added in Input Monitoring, and whether the app or terminal was restarted after granting permission.
+      placeholder: |
+        Binary: ./target/release/shortcut-engine
+        Removed and re-added after rebuild: yes
+        Restarted terminal after granting: yes
+
+  - type: textarea
+    id: config
+    attributes:
+      label: Config snippet
+      description: Minimal TOML config that reproduces the problem (redact private paths).
+      render: toml
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Include error messages or log output.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps, including the keys or shortcuts used.
+      placeholder: |
+        1. Run `cargo run -- --config config.toml`
+        2. Grant Input Monitoring to the exact binary/host app in System Settings
+        3. Press Cmd+Shift+K
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues for a duplicate
+          required: true
+        - label: I reproduced this with the latest release or current main branch
+          required: false

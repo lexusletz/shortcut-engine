@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas (GitHub Discussions)
+    url: https://github.com/OWNER/shortcut-engine/discussions
+    about: Ask usage questions or discuss ideas with the community.
+  - name: Security issue (private report)
+    url: https://github.com/OWNER/shortcut-engine/security/advisories/new
+    about: Report vulnerabilities privately via a GitHub security advisory, not a public issue.

@@ -1,0 +1,8 @@
+/target/
+config.toml
+.DS_Store
+*.profraw
+*.log
+.env*
+/.idea/
+/.vscode/

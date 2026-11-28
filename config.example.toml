@@ -1,0 +1,37 @@
+# Starter config for shortcut-engine. This is the single tracked example:
+# copy it to ./config.toml, or to ~/.config/shortcut-engine/config.toml.
+# If no config exists on first run, one is created there and the CLI keeps
+# running with it. Each entry maps a key combination to a label printed when
+# it fires.
+
+[engine]
+# Print every key-down and modifier change instead of only matched shortcuts.
+# Useful for discovering key names on your keyboard layout. Custom handlers
+# receive these events regardless of this setting.
+log_all_keys = false
+
+# Where the CGEventTap is installed: "hid", "session", or "annotations".
+# "session" is the default. "hid" remains available but may need elevated
+# privileges. The listen-only tap requires Input Monitoring on macOS 10.15+.
+tap_location = "session"
+
+[shortcuts]
+"cmd+shift+k" = "Quick search"
+"alt+space" = "Launcher"
+"ctrl+opt+forwarddelete" = "Safe delete"
+"cmd+up" = "Scroll to top"
+"f12" = "Function key demo"
+
+# Format: modifier+modifier+key, joined with "+".
+# Modifiers: cmd (also command/super/meta), ctrl (control),
+#            alt (also opt/option/alternate), shift.
+# Keys: a-z, 0-9, f1-f20 (including named f2 and f4), arrows
+#       (up/down/left/right), space, return, escape, tab, delete/backspace,
+#       forwarddelete, home, end, pageup, pagedown, plus/equal, minus,
+#       and keypad* names.
+# Use `keycode:N` for any raw macOS virtual keycode, e.g. "cmd+keycode:117".
+# Use "plus" for the + key: "+" cannot be a token on its own.
+# Matching is exact: an extra held modifier prevents a shortcut from firing.
+# Caps Lock and Fn are ignored. Auto-repeat suppression is enabled: holding a
+# key emits repeated key-down events, but a shortcut fires only on the initial
+# press.

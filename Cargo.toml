@@ -1,0 +1,30 @@
+[package]
+name = "shortcut-engine"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Config-driven global keyboard shortcut listener for macOS, usable as a library or CLI"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/OWNER/shortcut-engine"
+documentation = "https://docs.rs/shortcut-engine"
+keywords = ["macos", "keyboard", "shortcut", "hotkey", "cgeventtap"]
+categories = ["command-line-utilities", "os::macos-apis"]
+exclude = [".opencode/", "opencode.jsonc", "config.toml", ".github/", "CHANGELOG.md"]
+
+[package.metadata.docs.rs]
+# docs.rs builds on Linux by default, where ApplicationServices cannot be linked.
+targets = ["x86_64-apple-darwin"]
+
+[lib]
+name = "shortcut_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "shortcut-engine"
+path = "src/main.rs"
+
+[dependencies]
+core-foundation = "0.10.1"
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"
